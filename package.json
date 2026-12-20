@@ -1,0 +1,20 @@
+{
+  "name": "strec-firefox",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HLS stream recorder / video capture extension for Firefox",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "start": "npm run vendor && web-ext run --source-dir src",
+    "lint": "npm run vendor && web-ext lint --source-dir src",
+    "build": "npm run vendor && web-ext build --source-dir src --artifacts-dir dist --overwrite-dest",
+    "sign": "npm run vendor && web-ext sign --source-dir src --artifacts-dir dist --channel unlisted",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "npm run vendor && node test/e2e/firefox.mjs"
+  },
+  "devDependencies": {
+    "mux.js": "6.3.0",
+    "web-ext": "^8.0.0"
+  }
+}

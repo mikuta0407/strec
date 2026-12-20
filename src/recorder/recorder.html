@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Strec 録画</title>
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <main>
+    <h1 id="title">Strec 録画</h1>
+    <p class="src"><a id="page" target="_blank" rel="noreferrer"></a></p>
+    <p class="src mono" id="src"></p>
+
+    <section id="setup" class="card" hidden>
+      <div id="variant-row" class="row" hidden>
+        <label for="variant">画質</label>
+        <select id="variant"></select>
+      </div>
+      <div id="audio-row" class="row" hidden>
+        <label for="audio">音声</label>
+        <select id="audio"></select>
+      </div>
+      <div class="row">
+        <label for="filename">ファイル名</label>
+        <input id="filename" type="text" spellcheck="false">
+        <span class="muted">.mp4</span>
+      </div>
+      <div class="row">
+        <label for="concurrency">同時取得数</label>
+        <input id="concurrency" type="number" min="1" max="16" value="4">
+      </div>
+      <div class="row" id="live-row" hidden>
+        <label></label>
+        <label class="check"><input id="live-from-start" type="checkbox"> ライブ: プレイリストに残っている過去分も録画する</label>
+      </div>
+      <div class="buttons">
+        <button id="start" class="primary" disabled>録画開始</button>
+      </div>
+    </section>
+
+    <section id="progress" class="card" hidden>
+      <div class="status"><span id="status"></span></div>
+      <progress id="bar" max="1" value="0"></progress>
+      <dl class="stats">
+        <div><dt>録画時間</dt><dd id="s-duration">0:00</dd></div>
+        <div><dt>サイズ</dt><dd id="s-size">0 MB</dd></div>
+        <div><dt id="s-third-label">セグメント</dt><dd id="s-segments">0</dd></div>
+        <div><dt id="s-fourth-label">失敗</dt><dd id="s-failed">0</dd></div>
+      </dl>
+      <p class="storage muted" id="storage"></p>
+      <div class="buttons">
+        <button id="stop" class="primary">停止して保存</button>
+        <button id="save-now" title="録画を続けたまま、ここまでを保存" hidden>ここまで保存</button>
+        <button id="save-again" hidden>もう一度保存</button>
+        <button id="discard" hidden title="ディスク上の一時ファイルを削除します">一時ファイルを削除</button>
+      </div>
+    </section>
+
+    <details open>
+      <summary>ログ</summary>
+      <pre id="log"></pre>
+    </details>
+  </main>
+  <script src="../lib/vendor/mux.min.js"></script>
+  <script src="recorder.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Strec: アクセス権限</title>
+  <link rel="stylesheet" href="../recorder/recorder.css">
+  <style>
+    main { max-width: 560px; }
+    .ok { color: #1a7f37; font-weight: 600; }
+    ol { padding-left: 1.4em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Strec: サイトへのアクセス権限</h1>
+    <section class="card">
+      <p>動画の m3u8 を検出し、録画するには、すべてのサイトへのアクセス権限が必要です。</p>
+      <ul class="muted">
+        <li>ページが読み込む m3u8 の URL を検出する</li>
+        <li>録画時に、セグメントを元のページの Referer 付きで取得する</li>
+        <li>キャプチャモードで、ページの動画にアクセスする</li>
+      </ul>
+      <p class="muted">データを外部に送ることはありません。</p>
+      <div class="buttons">
+        <button id="grant" class="primary">権限を許可</button>
+      </div>
+      <p id="result"></p>
+    </section>
+    <details>
+      <summary>ボタンで許可できない場合</summary>
+      <ol class="muted">
+        <li><code>about:addons</code> を開く</li>
+        <li>Strec の「…」→「管理」→「権限とデータ」タブ</li>
+        <li>「すべてのウェブサイトのデータへのアクセス」をオンにする</li>
+      </ol>
+    </details>
+  </main>
+  <script src="permissions.js" type="module"></script>
+</body>
+</html>

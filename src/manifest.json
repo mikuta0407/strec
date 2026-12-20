@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Strec - HLS Stream Recorder",
+  "version": "0.1.0",
+  "description": "ページで再生されている HLS (m3u8) ストリームを検出して MP4 で保存します。HLS 以外の動画は画面キャプチャで録画できます。",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["webRequest", "webRequestBlocking", "storage", "downloads", "scripting", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "scripts": ["background/background.js"],
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Strec",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "strec@mikuta0407",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

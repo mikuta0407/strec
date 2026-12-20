@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="perm" class="notice" hidden>
+    サイトへのアクセス権限がないため検出できません。
+    <button id="grant" class="primary">権限を許可</button>
+  </div>
+
+  <section id="recordings-section" hidden>
+    <header>
+      <h2>録画中</h2>
+    </header>
+    <ul id="recordings" class="list"></ul>
+  </section>
+
+  <section>
+    <header>
+      <h2>HLS ストリーム <span id="count" class="muted"></span></h2>
+      <button id="clear" class="link" title="一覧をクリア">クリア</button>
+    </header>
+    <ul id="streams" class="list"></ul>
+    <p id="no-streams" class="empty" hidden>
+      まだ検出されていません。動画を再生すると m3u8 が検出されます。
+    </p>
+  </section>
+
+  <section>
+    <header>
+      <h2>キャプチャ <span class="muted">(HLS 以外)</span></h2>
+      <button id="scan" class="link">動画を探す</button>
+    </header>
+    <ul id="videos" class="list"></ul>
+    <p id="no-videos" class="empty" hidden>このページに再生中の動画が見つかりません。</p>
+    <p class="hint">実時間で録画します。録画中は動画を再生したままにしてください。録画データは裏で開く録画タブがディスクに書き出します。</p>
+  </section>
+
+  <p id="error" class="error" hidden></p>
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
